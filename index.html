@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>MAX WEAR Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
+body {background:#0f0f0f; color:white; overflow-x:hidden; scroll-behavior:smooth;}
+section {width:100%; min-height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; transition:all .7s ease;}
+button {cursor:pointer;}
+/* Landing Page */
+#landing {position:relative; text-align:center;}
+#landing img {width:100%; height:100vh; object-fit:cover; position:absolute; top:0; left:0; z-index:0; filter:brightness(0.5);}
+#landing .content {position:relative; z-index:1; padding:50px; color:white;}
+#landing h1 {font-size:48px; margin-bottom:20px; color:red;}
+#landing p {font-size:20px; margin-bottom:30px; max-width:600px; margin-left:auto; margin-right:auto;}
+#landing button {padding:15px 30px; font-size:20px; border:none; border-radius:20px; background:red; color:white; transition:all .3s ease;}
+#landing button:hover {background:darkred; transform:scale(1.05);}
+
+/* Products Page */
+#products {background:#1c1c1c; padding:50px; display:flex; flex-direction:column; gap:40px;}
+.product-card {background:#2a2a2a; border-radius:15px; overflow:hidden; transition:all .5s ease; cursor:pointer; display:flex; flex-direction:column; align-items:center; padding:15px;}
+.product-card:hover {transform:scale(1.03);}
+.product-images {display:flex; gap:10px; transition:all .5s ease; justify-content:center; flex-wrap:wrap;}
+.product-images img {width:150px; max-width:100%; height:auto; border-radius:10px; transition:all .3s ease;}
+.product-info {display:none; flex-direction:column; gap:5px; margin-top:10px; text-align:center;}
+.product-info select, .product-info input {width:150px; padding:5px; border-radius:10px; border:none;}
+.product-info button {padding:8px 15px; border:none; border-radius:20px; background:red; color:white; cursor:pointer; margin:5px 2px;}
+.product-info button:hover {background:darkred;}
+#cart {position:fixed; top:20px; right:20px; background:#2a2a2a; padding:15px; border-radius:15px; width:300px; max-height:90vh; overflow:auto; box-shadow:0 5px 20px rgba(255,0,0,0.5); display:none;}
+#cart h3 {text-align:center; margin-bottom:10px;}
+.cart-item {display:flex; justify-content:space-between; margin:8px 0; border-bottom:1px solid #333; padding-bottom:5px;}
+#cart-total {font-weight:bold; color:red; margin-top:10px;}
+#checkout-btn {width:100%; padding:10px; border:none; border-radius:20px; background:red; color:white; cursor:pointer; margin-top:10px;}
+#checkout-btn:hover {background:darkred;}
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<section id="landing">
+  <img src="صوور/photo_5962774750436199448_y.jpg" alt="MAX WEAR">
+  <div class="content">
+    <h1>MAX WEAR</h1>
+    <p>ملابس ضغط رياضية (Compression Wear) مصممة لدعم الأداء الرياضي وإبراز العضلات أثناء التمارين. تمتع بالراحة والأناقة أثناء كل تمرين.</p>
+    <button onclick="goToProducts()">Shop Now</button>
+  </div>
+</section>
+
+<!-- Products Page -->
+<section id="products" style="display:none;">
+  <!-- خمسة منتجات -->
+  <div class="product-card" onclick="expandProduct(this, 'product1')">
+    <div class="product-images">
+      <img id="product1_front" src="صوور/photo_5962774750436199441_w.jpg" alt="T-Shirt 1 Front">
+    </div>
+    <div class="product-info" id="info_product1">
+      <h3>T-Shirt 1</h3>
+      <select id="product1_color"><option value="red">Red</option><option value="gray">Gray</option></select>
+      <select id="product1_size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <input type="number" id="product1_qty" min="1" value="1">
+      <span>$35</span>
+      <button onclick="addToCart(event,'T-Shirt 1',35,'product1')">Add to Cart</button>
+      <button onclick="buyWhatsApp(event,'T-Shirt 1',35,'product1')">WhatsApp</button>
+      <img id="product1_back" src="صوور/photo_5962774750436199440_w.jpg" alt="T-Shirt 1 Back">
+    </div>
+  </div>
+
+  <div class="product-card" onclick="expandProduct(this, 'product2')">
+    <div class="product-images">
+      <img id="product2_front" src="صوور/photo_5963006287828159533_y.jpg" alt="T-Shirt 2 Front">
+    </div>
+    <div class="product-info" id="info_product2">
+      <h3>T-Shirt 2</h3>
+      <select id="product2_color"><option value="blue">Blue</option><option value="red">Red</option></select>
+      <select id="product2_size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <input type="number" id="product2_qty" min="1" value="1">
+      <span>$40</span>
+      <button onclick="addToCart(event,'T-Shirt 2',40,'product2')">Add to Cart</button>
+      <button onclick="buyWhatsApp(event,'T-Shirt 2',40,'product2')">WhatsApp</button>
+      <img id="product2_back" src="صوور/photo_5963006287828159534_y.jpg" alt="T-Shirt 2 Back">
+    </div>
+  </div>
+
+  <div class="product-card" onclick="expandProduct(this, 'product3')">
+    <div class="product-images">
+      <img id="product3_front" src="صوور/photo_5963006287828159535_y.jpg" alt="T-Shirt 3 Front">
+    </div>
+    <div class="product-info" id="info_product3">
+      <h3>T-Shirt 3</h3>
+      <select id="product3_color"><option value="gray">Gray</option><option value="blue">Blue</option></select>
+      <select id="product3_size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <input type="number" id="product3_qty" min="1" value="1">
+      <span>$45</span>
+      <button onclick="addToCart(event,'T-Shirt 3',45,'product3')">Add to Cart</button>
+      <button onclick="buyWhatsApp(event,'T-Shirt 3',45,'product3')">WhatsApp</button>
+      <img id="product3_back" src="صوور/photo_5963006287828159536_y.jpg" alt="T-Shirt 3 Back">
+    </div>
+  </div>
+
+  <div class="product-card" onclick="expandProduct(this, 'product4')">
+    <div class="product-images">
+      <img id="product4_front" src="صوور/photo_5963006287828159537_y.jpg" alt="T-Shirt 4 Front">
+    </div>
+    <div class="product-info" id="info_product4">
+      <h3>T-Shirt 4</h3>
+      <select id="product4_color"><option value="green">Green</option><option value="red">Red</option></select>
+      <select id="product4_size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <input type="number" id="product4_qty" min="1" value="1">
+      <span>$50</span>
+      <button onclick="addToCart(event,'T-Shirt 4',50,'product4')">Add to Cart</button>
+      <button onclick="buyWhatsApp(event,'T-Shirt 4',50,"صوو'product4')">WhatsApp</button>
+      <img id="product4_back" src="صوور/photo_5963006287828159538_y.jpg" alt="T-Shirt 4 Back">
+    </div>
+  </div>
+
+  <div class="product-card" onclick="expandProduct(this, 'product5')">
+    <div class="product-images">
+      <img id="product5_front" src="صوور/photo_5963006287828159539_y.jpg" alt="T-Shirt 5 Front">
+    </div>
+    <div class="product-info" id="info_product5">
+      <h3>T-Shirt 5</h3>
+      <select id="product5_color"><option value="black">Black</option><option value="gray">Gray</option></select>
+      <select id="product5_size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      <input type="number" id="product5_qty" min="1" value="1">
+      <span>$55</span>
+      <button onclick="addToCart(event,'T-Shirt 5',55,'product5')">Add to Cart</button>
+      <button onclick="buyWhatsApp(event,'T-Shirt 5',55,'product5')">WhatsApp</button>
+      <img id="product5_back" src="صوور/photo_5963006287828159540_y.jpg" alt="T-Shirt 5 Back">
+    </div>
+  </div>
+</section>
+
+<!-- Cart -->
+<div id="cart">
+  <h3>Shopping Cart</h3>
+  <div id="cart-items"></div>
+  <div id="cart-total">Total: $0</div>
+  <button id="checkout-btn" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+const cart = [];
+
+function goToProducts(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('products').style.display='flex';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function expandProduct(card, id){
+  const info = document.getElementById('info_'+id);
+  const imagesDiv = card.querySelector('.product-images');
+  if(info.style.display==='flex'){
+    info.style.display='none';
+    imagesDiv.innerHTML = `<img id="${id}_front" src="images/${id}_front.jpg" alt="${id} Front">`;
+  } else {
+    info.style.display='flex';
+    const front = document.getElementById(id+'_front').src;
+    const back = document.getElementById(id+'_back').src;
+    imagesDiv.innerHTML = `<img src="${front}" alt="Front"><img src="${back}" alt="Back">`;
+  }
+}
+
+function addToCart(e,name,price,productId){
+  e.stopPropagation();
+  const size = document.getElementById(productId+'_size').value;
+  const qty = parseInt(document.getElementById(productId+'_qty').value);
+  const color = document.getElementById(productId+'_color').value;
+  const itemId = productId+'_'+color+'_'+size;
+  const existing = cart.find(item=>item.id===itemId);
+  if(existing) existing.qty += qty;
+  else cart.push({id:itemId,name,size,color,qty,price});
+  updateCart();
+}
+
+function updateCart(){
+  const cartDiv = document.getElementById('cart');
+  if(cart.length>0) cartDiv.style.display='block';
+  else cartDiv.style.display='none';
+
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach(item=>{
+    const itemTotal = item.qty*item.price;
+    total+=itemTotal;
+    cartItems.innerHTML+=`<div class="cart-item"><span>${item.name} (${item.size})</span><span>${item.qty} x $${item.price} = $${itemTotal}</span></div>`;
+  });
+  document.getElementById('cart-total').innerText=`Total: $${total}`;
+}
+
+function checkout(){
+  if(cart.length===0){alert('السلة فارغة!'); return;}
+  let summary="تم تأكيد الطلب:\n";
+  let total=0;
+  cart.forEach(item=>{
+    const itemTotal=item.qty*item.price;
+    total+=itemTotal;
+    summary+=`${item.name} (${item.size}, ${item.color}) - ${item.qty} x $${item.price} = $${itemTotal}\n`;
+  });
+  summary+=`المجموع الكلي: $${total}`;
+  alert(summary);
+  cart.length=0;
+  updateCart();
+}
+
+function buyWhatsApp(e,name,price,productId){
+  e.stopPropagation();
+  const size = document.getElementById(productId+'_size').value;
+  const qty = parseInt(document.getElementById(productId+'_qty').value);
+  const color = document.getElementById(productId+'_color').value;
+  const phone = "YOUR_PHONE_NUMBER"; // ضع رقمك هنا
+  const message = encodeURIComponent(`مرحبا! أريد شراء:\n${name}\nاللون: ${color}\nالمقاس: ${size}\nالكمية: ${qty}\nالسعر لكل وحدة: $${price}`);
+  window.open(`https://wa.me/${phone}?text=${message}`,"_blank");
+}
+</script>
+
+</body>
+</html>
